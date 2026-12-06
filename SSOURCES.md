@@ -1,0 +1,6 @@
+- AP
+- Anadolu Agency
+- Xinhua
+- The Hindu
+- Al Jazeera
+- the noise
