@@ -1,3 +1,4 @@
+import hashlib
 import os
 import struct
 import sys
@@ -32,7 +33,21 @@ if (width, height) != (WIDTH, HEIGHT):
 
 os.makedirs(output_dir, exist_ok=True)
 destination = os.path.join(output_dir, "entry.png")
+if os.path.exists(destination):
+    print(f"{destination} already existed, overwriting it", file=sys.stderr)
+
 with open(destination, "wb") as handle:
     handle.write(data)
+
+with open(destination, "rb") as handle:
+    copied = handle.read()
+
+source_sha = hashlib.sha256(data).hexdigest()
+output_sha = hashlib.sha256(copied).hexdigest()
+print(f"source sha256: {source_sha}")
+print(f"output sha256: {output_sha}")
+print(f"identical: {'yes' if copied == data else 'no'}")
+if copied != data:
+    sys.exit(1)
 
 print(f"wrote {len(data)} bytes to {destination}")
